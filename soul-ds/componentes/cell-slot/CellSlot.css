@@ -1,0 +1,14 @@
+/*
+ * Soul DS — CellSlot Component (átomo interno de composição)
+ * Contêiner de slot genérico usado internamente por Celulas (variant="slot").
+ * Tokens: dist/soul-ds.css (gerado via `npm run build`) — nenhuma cor/espaçamento hardcoded aqui.
+ */
+
+.cell-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-0);
+  min-width: 0;
+  max-width: 100%;
+}
