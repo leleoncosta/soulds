@@ -172,20 +172,17 @@ como `CI-2`, severidade alta, no manifesto.
 
 ---
 
-## Roadmap original — as 6 fases
+## Roadmap — as 7 fases
 
 | Fase | O que | Status |
 |---|---|---|
 | 0 | Auditoria completa do DS | ✓ |
-| 1 | Ícones — índice + busca | ✓ validado contra Figma |
-| 2 | Componentes — contrato + status | ✓ validado contra Figma |
-| 3 | Regras executáveis (`validate.mjs`) | ✓ achado urgente resolvido |
-| 4 | Tokens DTCG + ADR-001 | ✓ decidido, migração de produção pendente |
-| 5 | `SKILL.md` enxuto | ✓ pronto, pendente de cópia manual (`SKL-1`) |
-| 6 | CI + sync fim-a-fim | ✓ CI real, sync parcial (53/739 ícones, 15/24 componentes) |
+| 1 | Ícones — índice + busca (evoluída para BM25 + cobertura) | ✓ validado contra Figma (`test-find-icon.mjs`) |
+| 2 | Componentes — contrato + 19/19 implementados em React (`stable`) | ✓ validado contra Figma + Code Connect (88 nós) |
+| 3 | Regras executáveis (`validate.mjs` com contraste WCAG dinâmico) | ✓ `RUL-1` resolvido |
+| 4 | Tokens DTCG + ADR-001 + ADR-002 (Opção A aplicada) | ✓ ADR-002 aplicada em `themes.json`, `dist/soul-ds.css` e Figma; janela `ADR-001`/`TOK-1` pendente |
+| 5 | `SKILL.md` enxuto + `references/a11y.md` e `patterns.md` | ✓ pronto, pendente de cópia manual (`SKL-1`) |
+| 6 | CI + sync fim-a-fim (738/738 SVGs em disco) | ✓ CI real, pendente 1ª execução Action (`CI-2`) e `figma:publish` (`CI-4`) |
+| 7 | Descrições estruturadas no Figma + higienização de ícones/props/estados | ✓ `ICO-2/3/4`, `CMP-2/3/4/5/8`, `TOK-2/3` resolvidos |
 
-Pendências que não fecham sozinhas, por decisão deliberada e não por
-lacuna de execução: `SKL-1` (cópia manual dos arquivos de `project-root/`),
-`ADR-001` (migração de espaçamento em produção), `CI-2` (primeira
-execução real do workflow de sync). Todas exigem uma decisão ou uma
-janela de mudança do time — nenhuma é "terminar de escrever código".
+Pendências que aguardam janela de mudança ou credenciais externas: `ADR-001` + `TOK-1` + `SKL-1` (migração de espaçamento e arquivos raiz em produção), `CMP-7` (desenhar `codeOnly` no Figma, se desejado), `CI-2` (primeira execução real do workflow de sync) e `CI-4` (`npm run figma:publish` com `FIGMA_ACCESS_TOKEN`).

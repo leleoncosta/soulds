@@ -10,35 +10,35 @@
     "color.cardForeground":      { "blueLight": "color.neutral.800", "blueDark": "color.white",        "greenLight": "color.neutral.800", "greenDark": "color.white" },
     "color.popover":              { "blueLight": "color.white",       "blueDark": "color.neutral.800", "greenLight": "color.white",       "greenDark": "color.neutral.800" },
     "color.popoverForeground":    { "blueLight": "color.neutral.800", "blueDark": "color.white",        "greenLight": "color.neutral.800", "greenDark": "color.white" },
-    "color.primary":              { "blueLight": "color.bluesoul.700","blueDark": "color.bluesoul.600","greenLight": "color.greensoul.700","greenDark": "color.greensoul.600" },
+    "color.primary":              { "blueLight": "color.bluesoul.700","blueDark": "color.bluesoul.600","greenLight": "color.greensoul.800","greenDark": "color.greensoul.800" },
     "color.primaryForeground":    { "blueLight": "color.white", "blueDark": "color.white", "greenLight": "color.white", "greenDark": "color.white" },
     "color.secondary":            { "blueLight": "color.greensoul.700","blueDark": "color.greensoul.600","greenLight": "color.bluesoul.700","greenDark": "color.bluesoul.600" },
     "color.secondaryForeground":  { "blueLight": "color.white", "blueDark": "color.white", "greenLight": "color.white", "greenDark": "color.white" },
     "color.muted":                { "blueLight": "color.neutral.200", "blueDark": "color.neutral.200", "greenLight": "color.neutral.200", "greenDark": "color.neutral.200" },
     "color.mutedForeground": {
-      "$description": "Achado Fase 0: contraste real medido em 2.36:1 contra background (alvo 4.5:1), abaixo até do piso de UI 3:1. neutral/400 (#A5A5A5) é insuficiente — ver rules.json → contrasteConhecido. Recomendação: promover para neutral/500 (#767676, 4.6:1) num próximo ADR de cor.",
-      "blueLight": "color.neutral.400", "blueDark": "color.neutral.400", "greenLight": "color.neutral.400", "greenDark": "color.neutral.400"
+      "$description": "ADR-002 (Opção A): promovido de neutral/400 (2.36:1) para neutral/600 (#575757, 6.92:1 AA) nos temas claros; mantido neutral/400 (5.13:1 AA) nos temas escuros.",
+      "blueLight": "color.neutral.600", "blueDark": "color.neutral.400", "greenLight": "color.neutral.600", "greenDark": "color.neutral.400"
     },
     "color.accent":                { "blueLight": "color.bluesoul.50", "blueDark": "color.bluesoul.50", "greenLight": "color.greensoul.50", "greenDark": "color.greensoul.50" },
     "color.accentForeground":      { "blueLight": "color.bluesoul.800","blueDark": "color.bluesoul.600","greenLight": "color.greensoul.700","greenDark": "color.greensoul.700" },
     "color.destructive":           { "blueLight": "color.red.600", "blueDark": "color.red.600", "greenLight": "color.red.600", "greenDark": "color.red.600" },
     "color.destructiveForeground": { "blueLight": "color.white", "blueDark": "color.white", "greenLight": "color.white", "greenDark": "color.white" },
     "color.border": {
-      "$description": "Achado Fase 0: contraste real em 1.39:1 contra background (alvo 3:1) — borda de input praticamente invisível.",
-      "blueLight": "color.neutral.300", "blueDark": "color.neutral.300", "greenLight": "color.neutral.300", "greenDark": "color.neutral.300"
+      "$description": "ADR-002 (Opção A): promovido de neutral/300 (1.39:1) para neutral/500 (#767676, 4.35:1 AA UI) nos temas claros; mantido neutral/300 (8.69:1 AAA) nos temas escuros.",
+      "blueLight": "color.neutral.500", "blueDark": "color.neutral.300", "greenLight": "color.neutral.500", "greenDark": "color.neutral.300"
     },
     "color.input":                 { "blueLight": "color.neutral.50", "blueDark": "color.neutral.700", "greenLight": "color.neutral.50", "greenDark": "color.neutral.700" },
     "color.ring": {
-      "$description": "Achado Fase 0: nos temas Green, contraste em 2.88:1 contra background (alvo 3:1) — foco visualmente insuficiente.",
-      "blueLight": "color.bluesoul.600", "blueDark": "color.bluesoul.600", "greenLight": "color.greensoul.600", "greenDark": "color.greensoul.600"
+      "$description": "ADR-002 (Opção A): greenLight promovido para greensoul/700 (4.01:1 AA UI) e blueDark para bluesoul/400 (4.83:1 AA UI).",
+      "blueLight": "color.bluesoul.600", "blueDark": "color.bluesoul.400", "greenLight": "color.greensoul.700", "greenDark": "color.greensoul.600"
     },
-    "color.success":               { "blueLight": "color.green.600", "blueDark": "color.green.600", "greenLight": "color.green.600", "greenDark": "color.green.600" },
+    "color.success":               { "blueLight": "color.green.800",  "blueDark": "color.green.50",   "greenLight": "color.green.800",  "greenDark": "color.green.50" },
     "color.successForeground":     { "blueLight": "color.white", "blueDark": "color.white", "greenLight": "color.white", "greenDark": "color.white" },
-    "color.warning":               { "blueLight": "color.orange.600", "blueDark": "color.orange.600", "greenLight": "color.orange.600", "greenDark": "color.orange.600" },
+    "color.warning":               { "blueLight": "color.orange.800", "blueDark": "color.orange.200", "greenLight": "color.orange.800", "greenDark": "color.orange.200" },
     "color.warningForeground":     { "blueLight": "color.white", "blueDark": "color.white", "greenLight": "color.white", "greenDark": "color.white" },
-    "color.error":                 { "blueLight": "color.red.600", "blueDark": "color.red.600", "greenLight": "color.red.600", "greenDark": "color.red.600" },
+    "color.error":                 { "blueLight": "color.red.800",    "blueDark": "color.red.200",    "greenLight": "color.red.800",    "greenDark": "color.red.200" },
     "color.errorForeground":       { "blueLight": "color.white", "blueDark": "color.white", "greenLight": "color.white", "greenDark": "color.white" },
-    "color.info":                  { "blueLight": "color.blue.600", "blueDark": "color.blue.600", "greenLight": "color.blue.600", "greenDark": "color.blue.600" },
+    "color.info":                  { "blueLight": "color.blue.800",   "blueDark": "color.blue.200",   "greenLight": "color.blue.800",   "greenDark": "color.blue.200" },
     "color.infoForeground":        { "blueLight": "color.white", "blueDark": "color.white", "greenLight": "color.white", "greenDark": "color.white" },
     "color.sidebarBackground": {
       "$description": "Achado Fase 0: idêntico nos 4 temas — em Blue Dark/Green Dark, uma sidebar cinza-claro aparece dentro de uma aplicação escura. Precisa de valor por tema, não constante.",
@@ -72,8 +72,7 @@
   },
 
   "temasComContrasteFalho": {
-    "blueDark": ["color.errorBackground/color.error", "color.successBackground/color.success", "color.warningBackground/color.warning", "color.infoBackground/color.info", "color.primary contra color.background"],
-    "greenDark": ["mesmos pares de blueDark — a paleta *-800 usada como fundo escuro dos 4 feedbacks fica próxima demais do tom 600 usado como texto"],
-    "$causa": "Nos temas dark, *-background vai para o tom 800 da paleta e o texto continua no tom 600 — dois tons escuros sobrepostos. Padrão correto: inverter, fundo 800 com texto no tom 200/400. Achado Fase 0, ainda sem correção — ADR de cor separado do ADR de espaçamento desta fase."
+    "status": "resolvido em 2026-12-04 pela ADR-002 (Opção A)",
+    "$nota": "Feedbacks nos temas blueDark/greenDark invertidos para fundo 800 + texto 200/50 (todos >= 4.56:1 AA); feedbacks light promovidos para 800 (>= 4.56:1 AA/AAA); mutedForeground, border, ring e primary Green corrigidos."
   }
 }

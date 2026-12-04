@@ -1,6 +1,6 @@
 # ADR-002 — Conformidade de Contraste de Cores WCAG 2.1 AA/AAA (TOK-2 e TOK-3)
 
-> Status: **Proposta técnica (ADR) formulada para aprovação do Design System Core**  
+> Status: **Aprovada e aplicada — Opção A (Conservadora)** em 2026-12-04 (`data/themes.json`, `dist/soul-ds.css` e coleção `soulds` no Figma; propagação para `project-root/tokens.css` aguardando janela coordenada com ADR-001/TOK-1).
 > Data: 2026-10-01 · Achados originais: auditoria Fase 0, `TOK-1`, `TOK-2`, `TOK-3` (`ds.manifest.json`).  
 > Contexto normativo: WCAG 2.1 Critérios de Sucesso 1.4.3 (Contraste Mínimo — AA: texto normal ≥ 4.5:1, texto grande ≥ 3.0:1), 1.4.11 (Contraste Não-Textual — AA: componentes de UI e limites visuais ≥ 3.0:1) e 1.4.6 (Contraste Aprimorado — AAA: texto normal ≥ 7.0:1, componentes ≥ 4.5:1).
 

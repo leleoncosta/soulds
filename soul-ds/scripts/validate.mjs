@@ -21,16 +21,25 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const alvo = process.argv[2];
-const JSON_OUT = process.argv.includes('--json');
+const argv = process.argv.slice(2);
+const JSON_OUT = argv.includes('--json');
+const argVal = (flag) => {
+  const idx = argv.indexOf(flag);
+  return idx > -1 ? argv[idx + 1] : null;
+};
+const tokensPath = argVal('--tokens') || join(ROOT, 'data/tokens.json');
+const themesPath = argVal('--themes') || join(ROOT, 'data/themes.json');
+const alvo = argv.find((a, i) => !a.startsWith('--') && !['--tokens', '--themes'].includes(argv[i - 1]));
 
 if (!alvo || !existsSync(alvo)) {
-  console.error('uso: node scripts/validate.mjs <arquivo.html|.css> [--json]');
+  console.error('uso: node scripts/validate.mjs <arquivo.html|.css> [--json] [--tokens <path>] [--themes <path>]');
   process.exit(1);
 }
 
 const rules = JSON.parse(readFileSync(join(ROOT, 'data/rules.json'), 'utf8'));
 const components = JSON.parse(readFileSync(join(ROOT, 'data/components.json'), 'utf8'));
+const tokensData = JSON.parse(readFileSync(tokensPath, 'utf8'));
+const themesData = JSON.parse(readFileSync(themesPath, 'utf8'));
 const texto = readFileSync(alvo, 'utf8');
 
 const achados = []; // { id, severidade, linha, trecho, mensagem, escapado }
@@ -178,20 +187,93 @@ while ((m = classeAttr.exec(texto))) {
   }
 }
 
-/* ── 5. Contraste conhecido: citação, não recálculo ──────────────────── */
+/* ── 5. Contraste WCAG 2.1 calculado dinamicamente (RUL-1) ───────────── */
+
+function cssVarParaChaveSemantica(cssVar) {
+  const semPrefixo = cssVar.replace(/^--color-/, '');
+  const camel = semPrefixo.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
+  return `color.${camel}`;
+}
+
+function resolverPrimitivo(pathStr) {
+  let cur = tokensData;
+  for (const seg of pathStr.split('.')) {
+    if (cur == null || typeof cur !== 'object') return null;
+    cur = cur[seg];
+  }
+  return cur && typeof cur.$value === 'string' ? cur.$value : null;
+}
+
+function resolverCorSemantica(cssVar, tema) {
+  const chave = cssVarParaChaveSemantica(cssVar);
+  const entrada = themesData.tokens?.[chave];
+  if (!entrada) return null;
+  const ref = entrada[tema];
+  if (!ref) return null;
+  return resolverPrimitivo(ref);
+}
+
+function hexParaRgb(hex) {
+  if (!hex || typeof hex !== 'string') return null;
+  let h = hex.trim().replace(/^#/, '');
+  if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+  if (h.length !== 6) return null;
+  const n = parseInt(h, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function luminanciaRelativa(hex) {
+  const rgb = hexParaRgb(hex);
+  if (!rgb) return null;
+  const [r, g, b] = rgb.map((c) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function calcularContraste(hex1, hex2) {
+  const l1 = luminanciaRelativa(hex1);
+  const l2 = luminanciaRelativa(hex2);
+  if (l1 == null || l2 == null) return null;
+  const maior = Math.max(l1, l2);
+  const menor = Math.min(l1, l2);
+  return Math.round(((maior + 0.05) / (menor + 0.05)) * 100) / 100;
+}
 
 for (const par of rules.contrasteConhecido.pares) {
   const usaAlgumToken = par.tokens.some((t) => texto.includes(t));
-  if (usaAlgumToken) {
-    const correcao = par.corrigido
-      ? ` Corrigido em ${par.corrigido.fonte}: ${par.corrigido.ratio}:1${par.corrigido.aindaAbaixoDoAlvo ? ' — ainda abaixo do alvo.' : '.'}`
-      : '';
+  if (!usaAlgumToken) continue;
+
+  const fgVar = par.tokens[0];
+  const bgVar = par.tokens[1] || '--color-background';
+  const tema = par.tema || (par.id.includes('green') ? 'greenLight' : (themesData.$temaPadrao || 'blueLight'));
+  const fgHex = resolverCorSemantica(fgVar, tema);
+  const bgHex = resolverCorSemantica(bgVar, tema);
+  const ratioCalculado = calcularContraste(fgHex, bgHex);
+
+  if (ratioCalculado != null) {
+    if (ratioCalculado >= par.alvo) continue;
     achados.push({
       id: `contraste-${par.id}`,
       severidade: 'warn',
       linha: null,
       trecho: par.tokens.join(' / '),
-      mensagem: `Contraste medido na Fase 0: ${par.ratio}:1 (alvo ${par.alvo}:1) — ${par.contexto}.${correcao}`,
+      tema,
+      fgHex,
+      bgHex,
+      ratioCalculado,
+      alvo: par.alvo,
+      mensagem: `Contraste calculado em ${tema} (${fgHex} sobre ${bgHex}): ${ratioCalculado}:1 (alvo ${par.alvo}:1) — ${par.contexto}.`,
+    });
+  } else {
+    // Fallback defensivo caso algum token não exista no JSON fornecido
+    achados.push({
+      id: `contraste-${par.id}`,
+      severidade: 'warn',
+      linha: null,
+      trecho: par.tokens.join(' / '),
+      mensagem: `Contraste (fallback Fase 0): ${par.ratio}:1 (alvo ${par.alvo}:1) — ${par.contexto}.`,
     });
   }
 }

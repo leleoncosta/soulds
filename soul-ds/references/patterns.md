@@ -29,14 +29,9 @@
 
 ## Tabela + paginação
 
-**Componentes usados:** `celulas`/`cell-slot` (`designed`, átomos) **ou** `table` (`codeOnly`) · `pagination`+`dots` (`designed`)
+**Componentes usados:** `celulas` + `cell-slot` (`stable`, base oficial) · `pagination` + `dots` (`stable`)
 
-Duas implementações coexistem hoje sem reconciliação (achado `CMP-8`,
-Fase 3): `celulas`/`cell-slot` são os átomos desenhados no Figma;
-`table`/`table-wrapper` é a implementação real em produção
-(`soul-ds-examples.html`), que usa `<table>` nativo direto, sem consumir
-esses átomos. Ao compor uma tabela nova, escolha um dos dois — não
-misture os dois padrões na mesma tela.
+**Decisão `CMP-8` (2026-12-04):** o padrão oficial de tabela da Soul DS adota os átomos `celulas` (`variant=header` para `<th scope="col">`, `default`/`check`/`icons`/`slot` para `<td>`) + `cell-slot` como base de composição de tabelas. O CSS legado `.table` / `.table-wrapper` (`soul-ds-examples.html`) permanece apenas em transição para telas existentes — nunca misture os dois padrões na mesma tabela.
 
 ```
 <div class="table-wrapper">

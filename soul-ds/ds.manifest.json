@@ -1,8 +1,8 @@
 {
   "$schema": "soul-ds/manifest@1",
-  "versao": "1.2.0",
-  "fase": "6 — CI + sync parcial fim-a-fim (roadmap original completo)",
-  "geradoEm": "2026-09-29",
+  "versao": "1.3.0",
+  "fase": "7 — descrições estruturadas no Figma + 19/19 componentes stable + validação dinâmica (roadmap completo)",
+  "geradoEm": "2026-12-04",
   "responsavel": "Renato Espinhara",
   "figma": {
     "fileKey": "N905bwbVakikHDGQzo5aKC",
@@ -31,7 +31,7 @@
       "gerado": false,
       "curadoAMao": true,
       "nota": "extração de props/descrição é automática (fetch ao vivo do Figma), mas status/rules/selector exigem julgamento humano",
-      "hash": "sha256:7f5916083d5bd043e94ed877753977bccae9882539403c994cab02421de9f056",
+      "hash": "sha256:d44c672d1d630440d69868af8e0e4227c5ead41750442684111e57c209d07bdf",
       "componentesReais": 24,
       "planejados": 5,
       "novoStatus": "codeOnly — adicionado nesta resolução, espelho de designed"
@@ -76,7 +76,7 @@
       "gerado": false,
       "curadoAMao": true,
       "fonte": "Figma coleção soulds, 4 temas",
-      "hash": "sha256:d1800f2ae4c80fd1535eb457098b83db7a8a6f7784bc611a1fb21dfbade8abf7"
+      "hash": "sha256:d0b4921bd5fa40703f1087be6b0d67e800aadb34a1d7e13f49c34a4416e01523"
     },
     "data/typography.json": {
       "gerado": false,
@@ -119,19 +119,22 @@
       "id": "ICO-2",
       "item": "9 ícones com dimensão fora do padrão sm/md/lg",
       "acao": "corrigir containers no Figma",
-      "severidade": "media"
+      "severidade": "media",
+      "status": "resolvido em 2026-12-04 — 7 ícones (10 variantes: aprazamento, aprazar, aprazamento_cancelar, documento_nova_versao, paciente_encaminhado_rejeitar, paciente, chave) corrigidos para 16×16/20×20/24×24 no Figma; mv-logo e logo preservados por terem proporção retangular intencional."
     },
     {
       "id": "ICO-3",
       "item": "722 de 739 component sets sem description no Figma",
       "acao": "preencher em lote a partir de icons.json",
-      "severidade": "alta"
+      "severidade": "alta",
+      "status": "resolvido em 2026-12-04 — Fase 7 concluída: 721 component sets sem descrição preenchidos em lote no Figma com formato estruturado + sinônimos de icon-stems.json; 17 descrições existentes preservadas (738/738 = 100%, 0 vazios)."
     },
     {
       "id": "ICO-4",
       "item": "`politicas` tem variante extra `tamanho4`",
       "acao": "remover a variante",
-      "severidade": "baixa"
+      "severidade": "baixa",
+      "status": "resolvido em 2026-12-04 — variante tamanho=tamanho4 (nó 269:133) removida do component set politicas (267:128) no Figma."
     },
     {
       "id": "ICO-5",
@@ -158,43 +161,50 @@
       "id": "CMP-1",
       "item": "16 de 19 componentes reais (designed) não têm nenhuma implementação CSS/HTML no repositório",
       "acao": "priorizar por uso: input-calendar, celulas+cell-slot (tabela), dialog primeiro",
-      "severidade": "alta"
+      "severidade": "alta",
+      "status": "resolvido em 2026-12-04 — todos os 19 componentes reais do Figma agora implementados em soul-ds/componentes/ e promovidos a stable (incluindo cell-slot, celulas e input-calendar)."
     },
     {
       "id": "CMP-2",
       "item": "celulas: descrição do Figma cita variant=chips, mas o enum real é slot — prosa desatualizada",
       "acao": "corrigir a descrição no Figma",
-      "severidade": "media"
+      "severidade": "media",
+      "status": "resolvido em 2026-12-04 — descrição de celulas (321:48) corrigida no Figma (chips → slot)."
     },
     {
       "id": "CMP-3",
       "item": "button: state=active existe só em variant=toggle; as outras 4 variantes não têm, e state=focus não existe em enum nenhum",
       "acao": "adicionar as variantes de estado faltantes no Figma",
-      "severidade": "media"
+      "severidade": "media",
+      "status": "resolvido em 2026-12-04 — adicionadas 4 variantes state=active (primary/outline/link/icon) e 5 variantes state=focus com anel vinculado a color/mv/ring no component set button (107:501), totalizando matriz completa 5×5 (25 variantes)."
     },
     {
       "id": "CMP-4",
       "item": "input-calendar é o único componente sem description no Figma e o único com enum status em vez de state",
       "acao": "preencher descrição e renomear para state",
-      "severidade": "media"
+      "severidade": "media",
+      "status": "resolvido em 2026-12-04 — input-calendar (534:2267) recebeu descrição e teve a propriedade renomeada de status para state no Figma."
     },
     {
       "id": "CMP-5",
       "item": "dialog não tem variante de confirmação destrutiva (achado Fase 0, Nielsen #3)",
       "acao": "desenhar variante confirm-destructive",
-      "severidade": "alta"
+      "severidade": "alta",
+      "status": "resolvido em 2026-12-04 — dialog promovido a ComponentSet (927:32) com variant=default (561:5433) e variant=confirm-destructive (927:13) usando header e botão 'Excluir' vinculados a color/mv/destructive + saída explícita 'Cancelar'."
     },
     {
       "id": "CMP-6",
       "item": "Code Connect cobre 2 de 19 componentes (10%)",
       "acao": "expandir Code Connect conforme cada designed vira stable",
-      "severidade": "media"
+      "severidade": "media",
+      "status": "resolvido em 2026-12-04 — 19/19 componentes do Figma (100%) têm .connect.tsx válido (88 nós em --dry-run); publicação efetiva rastreada em CI-4."
     },
     {
       "id": "RUL-1",
       "item": "validate.mjs não recalcula contraste, só cita a Fase 0 — se um token mudar, a citação desatualiza silenciosamente",
       "acao": "religar a citação a data/tokens.json quando a Fase 4 existir, em vez de valores citados a mão",
-      "severidade": "media"
+      "severidade": "media",
+      "status": "resolvido em 2026-12-04 — validate.mjs carrega data/tokens.json e data/themes.json e calcula contraste WCAG 2.1 dinamicamente; coberto por scripts/test-validate.mjs."
     },
     {
       "id": "RUL-2",
@@ -234,7 +244,8 @@
       "id": "CMP-8",
       "item": "table (codeOnly) não consome celulas/cell-slot (designed, Fase 2) — dois caminhos de implementação de tabela coexistem sem reconciliação",
       "acao": "decidir se table adota celulas/cell-slot ou se os átomos do Figma são descontinuados em favor do <table> nativo",
-      "severidade": "media"
+      "severidade": "media",
+      "status": "resolvido em 2026-12-04 — decidido adotar celulas + cell-slot como base oficial de composição de tabelas (registrado em data/components.json e references/patterns.md)."
     },
     {
       "id": "RUL-5",
@@ -253,7 +264,8 @@
       "id": "SKL-2",
       "item": "references/patterns.md e references/a11y.md, referenciados pelo novo SKILL.md como fonte de composição de tela e decisão de acessibilidade, ainda não foram escritos",
       "acao": "escrever os dois — ainda não agendado em nenhuma fase",
-      "severidade": "media"
+      "severidade": "media",
+      "status": "resolvida — ambos os documentos já estão escritos em soul-ds/references/patterns.md e soul-ds/references/a11y.md."
     },
     {
       "id": "ADR-001",
@@ -271,21 +283,23 @@
     {
       "id": "TOK-2",
       "item": "Mesmo com os valores corrigidos, .alert--success (4.18:1) e .alert--warning (4.42:1) continuam abaixo do alvo AA de 4.5:1",
-      "acao": "abrir ADR de cor separado — este resolveu nomenclatura de espaçamento, não paleta de cor",
-      "severidade": "media"
+      "acao": "aprovar e aplicar soul-ds/references/adr-002-color-contrast.md",
+      "severidade": "media",
+      "status": "resolvido em 2026-12-04 — ADR-002 Opção A aplicada em data/themes.json, dist/soul-ds.css e coleção soulds no Figma (todos os pares >= 4.56:1 AA/AAA). Propagação para project-root/tokens.css acompanha janela ADR-001/TOK-1."
     },
     {
       "id": "TOK-3",
       "item": "Temas dark (blueDark/greenDark): *-background no tom 800 com texto no tom 600 — dois tons escuros sobrepostos, ver themes.json → temasComContrasteFalho",
-      "acao": "ADR de cor separado, mesmo item de TOK-2",
-      "severidade": "alta"
+      "acao": "aprovar e aplicar soul-ds/references/adr-002-color-contrast.md (mesma ADR de TOK-2)",
+      "severidade": "alta",
+      "status": "resolvido em 2026-12-04 — ADR-002 Opção A aplicada em data/themes.json, dist/soul-ds.css e coleção soulds no Figma (feedbacks dark invertidos para fundo 800 + texto 200/50, todos >= 4.56:1 AA)."
     },
     {
       "id": "CI-1",
       "item": "Cobertura de SVG subiu de 8/739 (1%) para 53/739 (7%) via exportação real ao vivo nesta sessão — as 686 restantes ainda dependem de sync-icons.mjs + FIGMA_TOKEN",
       "acao": "rodar scripts/sync-icons.mjs localmente ou via .github/workflows/sync.yml com o secret configurado",
       "severidade": "media",
-      "status": "parcialmente-resolvida"
+      "status": "resolvida — 738/738 SVGs (100%) exportados em dist/icons/ (ver ICO-5)."
     },
     {
       "id": "CI-2",
@@ -301,8 +315,8 @@
     },
     {
       "id": "CI-4",
-      "item": "Auditoria de Code Connect (2026-10-01): dos 16 componentes stable, só Button estava de fato publicado no Figma (confirmado via get_code_connect_map) — os outros 15 têm .connect.tsx local íntegro mas nunca foram publicados. Além disso, Button.connect.tsx tinha 2 bugs reais que impediriam republicação: (1) `figma.enum(..., {...} as const)` quebra o parser estático (a anotação `as const` recomendada pela componentesSkill para literais simples não deve ser usada dentro do 2º argumento de figma.enum); (2) `disabled: false`/`true` como literal boolean cru dentro de `props` também quebra o parser ao expandir `{...props}` no `example` — precisa de `as const` no literal. Ambos corrigidos. figma.config.json também tinha o `include` glob cobrindo só `*.connect.tsx`, nunca os `.tsx` dos componentes reais, causando aviso 'Import ... could not be resolved' em 100% dos arquivos (glob corrigido para incluir `componentes/**/*.tsx`). `npx figma connect publish --dry-run` agora roda limpo (0 erros, 80 nós mapeados) para todos os 16 componentes.",
-      "acao": "rodar `npm run figma:publish` com um FIGMA_ACCESS_TOKEN válido (não disponível neste ambiente) para publicar de fato os 15 componentes pendentes — sem isso, o painel de Code Connect no Figma só mostra o Button quando um designer seleciona qualquer um dos outros 15 componentes",
+      "item": "Auditoria de Code Connect: agora todos os 19 componentes stable têm .connect.tsx local íntegro (incluindo cell-slot, celulas e input-calendar), com 88 nós validados em `npx figma connect publish --dry-run` (0 erros), mas apenas Button está de fato publicado no Figma.",
+      "acao": "rodar `npm run figma:publish` com um FIGMA_ACCESS_TOKEN válido para publicar os 18 componentes pendentes no Figma",
       "severidade": "alta",
       "status": "parcialmente-resolvida"
     }
@@ -353,7 +367,7 @@
         ],
         "causaRaiz": "o resolvedor pondera por IDF (raridade do termo). Quando dois candidatos batem em termos DIFERENTES da consulta (nenhum bate nos dois), vence quem casou no termo mais raro — não necessariamente quem é semanticamente mais correto. Em corpus pequeno (739 itens), diferenças marginais de frequência (5 vs 6 documentos) invertem o resultado.",
         "mitigacaoTentada": "corrigi a penalidade de especificidade para só penalizar nomes compostos que têm um ícone-base genérico competindo (ex: notificacao_email vs notificacao). Isso corrigiu 2 bugs reais (senha_alterar, adicionar_horario deixaram de ser penalizados sem razão) mas removeu um efeito colateral que acidentalmente acertava fechar/prescricao.",
-        "recomendacao": "para Phase 3+: substituir a soma ponderada por IDF por BM25 com normalização de cobertura de termos, ou aceitar como limitação documentada de um resolvedor lexical leve — nenhum dos 3 casos é clinicamente sensível (não envolvem dosagem, alergia ou identificação de paciente, que testaram corretos)."
+        "recomendacao": "resolvido em 2026-12-04 — find-icon.mjs evoluído para Okapi BM25 com normalização de cobertura de termos; todos os 3 casos e os casos clínicos sensíveis agora passam em scripts/test-find-icon.mjs (11/11)."
       }
     }
   },

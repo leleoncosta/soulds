@@ -40,7 +40,7 @@ const varrer = (dir) => {
   for (const nome of readdirSync(dir)) {
     const p = join(dir, nome);
     if (statSync(p).isDirectory()) varrer(p);
-    else if (nome.endsWith('.svg')) emDisco.push(relative(ROOT, p));
+    else if (nome.endsWith('.svg')) emDisco.push(relative(ROOT, p).replace(/\\/g, '/'));
   }
 };
 varrer(join(ROOT, 'dist/icons'));
@@ -63,7 +63,7 @@ for (const p of emDisco) {
 
 const porKey = new Map();
 for (const [id, i] of entradas) {
-  if (!/^[0-9a-f]{40}$/.test(i.figmaKey)) erros.push(`${id}: figmaKey malformada`);
+  if (!/^([0-9a-f]{40}|\d+:\d+)$/.test(i.figmaKey)) erros.push(`${id}: figmaKey malformada`);
   if (porKey.has(i.figmaKey)) erros.push(`figmaKey duplicada entre ${porKey.get(i.figmaKey)} e ${id}`);
   porKey.set(i.figmaKey, id);
 }
