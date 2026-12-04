@@ -19,6 +19,7 @@ Cada variante suporta os seguintes estados:
 - **default** — Estado padrão
 - **hover** — Ao passar o mouse
 - **active** — Pressionado/Ativo
+- **focus** — Foco de teclado (anel via `--color-ring`)
 - **disabled** — Desabilitado
 
 ## 📖 Uso
@@ -69,7 +70,7 @@ Texto/rótulo do botão.
 
 Define o estado visual do botão (css-driven).
 
-- Tipo: `'default' | 'hover' | 'active' | 'disabled'`
+- Tipo: `'default' | 'hover' | 'active' | 'focus' | 'disabled'`
 - Padrão: `'default'`
 
 ### `iconLeft?: ReactNode`
@@ -217,11 +218,9 @@ Do design system:
 ## 📝 Referências
 
 - [Componentes.json](../../data/components.json) — Contrato e status
-- [SKILL.md](../../SKILL.md) — Design System documentation
+- [SKILL.md](../../project-root/SKILL.md) — Design System documentation
 - [WCAG Accessibility Guidelines](https://www.w3.org/WAI/WCAG21/quickref/) — Padrões acessibilidade
 
 ## 🐛 Problemas Conhecidos
 
-- `state=active` não disponível em primary, outline e link (apenas toggle tem)
-- `state=focus` não disponível no Figma — use CSS `:focus-visible` no código
-- Variante `destructive` existe no CSS mas não no Figma (pendência de design)
+- Variante `destructive` existe no CSS legado mas não como variante dedicada do Button no Figma (ações destrutivas em confirmação usam `Dialog` com `variant="confirm-destructive"`).

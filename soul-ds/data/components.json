@@ -15,7 +15,7 @@
       "status": "stable",
       "atomic": "atom",
       "figma": { "key": "81b394b69c15bbdd3e38e24a999be32fb8ca38d3", "nodeId": "107:501", "pagina": "↪ botão" },
-      "codeConnect": "button.figma.js",
+      "codeConnect": "Button.connect.tsx",
       "selector": ".btn",
       "descricao": "Ação principal da interface. Use para disparar eventos, enviar formulários ou navegar entre telas.",
       "props": {
@@ -49,7 +49,7 @@
       "status": "stable",
       "atomic": "atom",
       "figma": { "key": "185b014e9a7c4b0cb2db04d33f67610d98389816", "nodeId": "225:7164", "pagina": "↪ inputs" },
-      "codeConnect": "input.connect.tsx",
+      "codeConnect": "Input.connect.tsx",
       "selector": ".input-field",
       "descricao": "Campo de entrada de texto. Suporta label, placeholder, ícone, hint e validação.",
       "props": {
@@ -83,7 +83,7 @@
       "status": "stable",
       "atomic": "atom",
       "figma": { "key": "4a88873f80a8c687dc82882c37118c57485a5b45", "nodeId": "325:272", "pagina": "↪ inputs" },
-      "codeConnect": "check.connect.tsx",
+      "codeConnect": "Check.connect.tsx",
       "selector": ".check",
       "descricao": "Seleção múltipla independente. Cada checkbox opera de forma autônoma.",
       "props": {
@@ -103,7 +103,7 @@
       "status": "stable",
       "atomic": "atom",
       "figma": { "key": "9b6ce29f4c27879687545cc5b1a6e41373467d5a", "nodeId": "325:297", "pagina": "↪ inputs" },
-      "codeConnect": "radio.connect.tsx",
+      "codeConnect": "Radio.connect.tsx",
       "selector": ".radio",
       "descricao": "Seleção exclusiva dentro de um grupo. Apenas um item pode estar selecionado por vez.",
       "props": {
@@ -123,7 +123,7 @@
       "status": "stable",
       "atomic": "atom",
       "figma": { "key": "fceac3c7dc40876cef33d227b25bd58dfb21ecf2", "nodeId": "355:277", "pagina": "↪ inputs" },
-      "codeConnect": "switch.connect.tsx",
+      "codeConnect": "Switch.connect.tsx",
       "selector": ".switch",
       "descricao": "Controle de alternância binária com efeito imediato. Liga/desliga uma configuração sem necessidade de confirmação.",
       "props": {
@@ -166,7 +166,7 @@
       "status": "stable",
       "atomic": "atom",
       "figma": { "key": "adc971279dd03c2039bc3fb7b853fcf0b755ab3b", "nodeId": "219:1146", "pagina": "↪ abas" },
-      "codeConnect": "aba.connect.tsx",
+      "codeConnect": "Aba.connect.tsx",
       "selector": ".aba",
       "descricao": "Item individual de navegação por abas. Sempre utilizado dentro de um grupo de abas.",
       "props": {
@@ -186,7 +186,7 @@
       "status": "stable",
       "atomic": "atom",
       "figma": { "key": "90df29f78847e1f6db0cab15687bb8396eb10d32", "nodeId": "118:155", "pagina": "↪ avatar" },
-      "codeConnect": "avatar.connect.tsx",
+      "codeConnect": "Avatar.connect.tsx",
       "selector": ".avatar",
       "descricao": "Representação visual do usuário. Exibe foto de perfil ou ícone substituto.",
       "props": {
@@ -208,7 +208,7 @@
       "status": "stable",
       "atomic": "atom",
       "figma": { "key": "e545b185c70c9c955f5ed9bcc941f4c10e475edd", "nodeId": "225:6538", "pagina": "↪ breadcrumbs" },
-      "codeConnect": "breadcrumb.connect.tsx",
+      "codeConnect": "Breadcrumb.connect.tsx",
       "selector": ".breadcrumb",
       "descricao": "Item de trilha de navegação hierárquica. Indica a posição do usuário dentro da estrutura do produto.",
       "props": {
@@ -228,7 +228,7 @@
       "status": "stable",
       "atomic": "atom",
       "figma": { "key": "fe85b1daedac49cd71bcd7cf537d914923ca341c", "nodeId": "332:510", "pagina": "↪ chips" },
-      "codeConnect": "chips.connect.tsx",
+      "codeConnect": "Chips.connect.tsx",
       "selector": ".chips",
       "descricao": "Marcador compacto de categoria, status ou filtro ativo.",
       "props": {
@@ -250,7 +250,7 @@
       "status": "stable",
       "atomic": "atom",
       "figma": { "key": "eb0e9a3a7544eb01a111d6473c206056c2d7313c", "nodeId": "337:717", "pagina": "↪ paginação" },
-      "codeConnect": "dots.connect.tsx",
+      "codeConnect": "Dots.connect.tsx",
       "selector": ".dots",
       "descricao": "Indicador de paginação por pontos. Representa a posição atual em um conjunto de páginas ou slides.",
       "props": { "state": { "tipo": "enum", "valores": ["default", "active"], "css": ".dots--{value}" } },
@@ -267,7 +267,7 @@
       "status": "stable",
       "atomic": "molecule",
       "figma": { "key": "d06dec5da9dad9763d4f0b82137cb2ba85572ad6", "nodeId": "338:755", "pagina": "↪ paginação" },
-      "codeConnect": "pagination.connect.tsx",
+      "codeConnect": "Pagination.connect.tsx",
       "selector": ".pagination",
       "descricao": "Navegação entre páginas de uma listagem ou tabela.",
       "props": {
@@ -330,7 +330,7 @@
       "status": "stable",
       "atomic": "molecule",
       "figma": { "key": "17b92f888a82d9411f8d46e0d2a65d44ccb5b60a", "nodeId": "366:213", "pagina": "↪ historico" },
-      "codeConnect": "historico.connect.tsx",
+      "codeConnect": "Historico.connect.tsx",
       "selector": ".historico",
       "descricao": "Linha de histórico ou timeline de eventos. Exibe registros ordenados cronologicamente.",
       "props": {
@@ -358,7 +358,7 @@
       "status": "stable",
       "atomic": "atom",
       "figma": { "key": "4149e70c84389f1933fac878573fa4995140515c", "nodeId": "288:8433", "pagina": "↪ calendario" },
-      "codeConnect": "digito.connect.tsx",
+      "codeConnect": "Digito.connect.tsx",
       "selector": ".digito",
       "descricao": "Célula interna do calendário. Representa um dia, mês ou ano selecionável.",
       "props": {
@@ -379,7 +379,7 @@
       "status": "stable",
       "atomic": "organism",
       "figma": { "key": "52615fd4f43fafb9c8111ec469a75b4405b71175", "nodeId": "288:8700", "pagina": "↪ calendario" },
-      "codeConnect": "calendario.connect.tsx",
+      "codeConnect": "Calendario.connect.tsx",
       "selector": ".calendario",
       "descricao": "Seletor de data com navegação entre visualizações de dia, mês e ano.",
       "props": { "view": { "tipo": "enum", "valores": ["day", "month", "year"], "css": null } },
@@ -396,7 +396,7 @@
       "status": "stable",
       "atomic": "organism",
       "figma": { "key": "2aee6ec232b417fd375d9ad7e2dc3f64a7ca498e", "nodeId": "927:32", "pagina": "↪ dialog" },
-      "codeConnect": "dialog.connect.tsx",
+      "codeConnect": "Dialog.connect.tsx",
       "selector": ".dialog",
       "descricao": "Janela modal para confirmações, formulários curtos ou detalhamento de um item sem sair do contexto atual.",
       "props": {
@@ -418,7 +418,7 @@
       "status": "stable",
       "atomic": "atom",
       "figma": { "key": "6cfe6206b075637f78007c4644bc0ba32bc4b4e9", "nodeId": "817:3179", "pagina": "↪ tooltip" },
-      "codeConnect": "tooltip.connect.tsx",
+      "codeConnect": "Tooltip.connect.tsx",
       "selector": ".tooltip",
       "descricao": "Texto de apoio contextual exibido ao passar o mouse ou focar um elemento.",
       "props": {

@@ -31,6 +31,7 @@ figma.connect(
         default: false,
         hover: false,
         active: false,
+        focus: false,
         disabled: true,
       }),
     },
@@ -49,6 +50,40 @@ figma.connect(
       variant: 'primary' as const,
       label: figma.string('Label'),
       state: 'hover' as const,
+      disabled: false as const,
+    },
+    example: (props) => <Button {...props} />,
+  }
+)
+
+/**
+ * PRIMARY VARIANT - ACTIVE STATE
+ */
+figma.connect(
+  Button,
+  'https://www.figma.com/design/N905bwbVakikHDGQzo5aKC/Soul-DS---2026?node-id=926:88',
+  {
+    props: {
+      variant: 'primary' as const,
+      label: figma.string('Label'),
+      state: 'active' as const,
+      disabled: false as const,
+    },
+    example: (props) => <Button {...props} />,
+  }
+)
+
+/**
+ * PRIMARY VARIANT - FOCUS STATE
+ */
+figma.connect(
+  Button,
+  'https://www.figma.com/design/N905bwbVakikHDGQzo5aKC/Soul-DS---2026?node-id=926:102',
+  {
+    props: {
+      variant: 'primary' as const,
+      label: figma.string('Label'),
+      state: 'focus' as const,
       disabled: false as const,
     },
     example: (props) => <Button {...props} />,
@@ -107,6 +142,40 @@ figma.connect(
 )
 
 /**
+ * OUTLINE VARIANT - ACTIVE
+ */
+figma.connect(
+  Button,
+  'https://www.figma.com/design/N905bwbVakikHDGQzo5aKC/Soul-DS---2026?node-id=926:92',
+  {
+    props: {
+      variant: 'outline' as const,
+      label: figma.string('Label'),
+      state: 'active' as const,
+      disabled: false as const,
+    },
+    example: (props) => <Button {...props} />,
+  }
+)
+
+/**
+ * OUTLINE VARIANT - FOCUS
+ */
+figma.connect(
+  Button,
+  'https://www.figma.com/design/N905bwbVakikHDGQzo5aKC/Soul-DS---2026?node-id=926:106',
+  {
+    props: {
+      variant: 'outline' as const,
+      label: figma.string('Label'),
+      state: 'focus' as const,
+      disabled: false as const,
+    },
+    example: (props) => <Button {...props} />,
+  }
+)
+
+/**
  * OUTLINE VARIANT - DISABLED
  */
 figma.connect(
@@ -158,6 +227,40 @@ figma.connect(
 )
 
 /**
+ * LINK VARIANT - ACTIVE
+ */
+figma.connect(
+  Button,
+  'https://www.figma.com/design/N905bwbVakikHDGQzo5aKC/Soul-DS---2026?node-id=926:96',
+  {
+    props: {
+      variant: 'link' as const,
+      label: figma.string('Label'),
+      state: 'active' as const,
+      disabled: false as const,
+    },
+    example: (props) => <Button {...props} />,
+  }
+)
+
+/**
+ * LINK VARIANT - FOCUS
+ */
+figma.connect(
+  Button,
+  'https://www.figma.com/design/N905bwbVakikHDGQzo5aKC/Soul-DS---2026?node-id=926:110',
+  {
+    props: {
+      variant: 'link' as const,
+      label: figma.string('Label'),
+      state: 'focus' as const,
+      disabled: false as const,
+    },
+    example: (props) => <Button {...props} />,
+  }
+)
+
+/**
  * LINK VARIANT - DISABLED
  */
 figma.connect(
@@ -202,6 +305,23 @@ figma.connect(
       variant: 'toggle' as const,
       label: figma.string('Label'),
       state: 'hover' as const,
+      disabled: false as const,
+    },
+    example: (props) => <Button {...props} />,
+  }
+)
+
+/**
+ * TOGGLE VARIANT - FOCUS
+ */
+figma.connect(
+  Button,
+  'https://www.figma.com/design/N905bwbVakikHDGQzo5aKC/Soul-DS---2026?node-id=926:114',
+  {
+    props: {
+      variant: 'toggle' as const,
+      label: figma.string('Label'),
+      state: 'focus' as const,
       disabled: false as const,
     },
     example: (props) => <Button {...props} />,
@@ -270,6 +390,40 @@ figma.connect(
       variant: 'icon' as const,
       label: figma.string('Label'),
       state: 'hover' as const,
+      disabled: false as const,
+    },
+    example: (props) => <Button {...props} />,
+  }
+)
+
+/**
+ * ICON VARIANT - ACTIVE
+ */
+figma.connect(
+  Button,
+  'https://www.figma.com/design/N905bwbVakikHDGQzo5aKC/Soul-DS---2026?node-id=926:100',
+  {
+    props: {
+      variant: 'icon' as const,
+      label: figma.string('Label'),
+      state: 'active' as const,
+      disabled: false as const,
+    },
+    example: (props) => <Button {...props} />,
+  }
+)
+
+/**
+ * ICON VARIANT - FOCUS
+ */
+figma.connect(
+  Button,
+  'https://www.figma.com/design/N905bwbVakikHDGQzo5aKC/Soul-DS---2026?node-id=926:118',
+  {
+    props: {
+      variant: 'icon' as const,
+      label: figma.string('Label'),
+      state: 'focus' as const,
       disabled: false as const,
     },
     example: (props) => <Button {...props} />,

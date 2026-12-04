@@ -31,7 +31,7 @@
       "gerado": false,
       "curadoAMao": true,
       "nota": "extração de props/descrição é automática (fetch ao vivo do Figma), mas status/rules/selector exigem julgamento humano",
-      "hash": "sha256:d44c672d1d630440d69868af8e0e4227c5ead41750442684111e57c209d07bdf",
+      "hash": "sha256:4bce3ee5e14904375b0d5c57b8d5390e1b1fab96b74bf2773c8236c04945478a",
       "componentesReais": 24,
       "planejados": 5,
       "novoStatus": "codeOnly — adicionado nesta resolução, espelho de designed"
@@ -197,7 +197,7 @@
       "item": "Code Connect cobre 2 de 19 componentes (10%)",
       "acao": "expandir Code Connect conforme cada designed vira stable",
       "severidade": "media",
-      "status": "resolvido em 2026-12-04 — 19/19 componentes do Figma (100%) têm .connect.tsx válido (88 nós em --dry-run); publicação efetiva rastreada em CI-4."
+      "status": "resolvido em 2026-12-04 — 19/19 componentes do Figma (100%) têm .connect.tsx válido (98 nós em --dry-run); publicação efetiva rastreada em CI-4."
     },
     {
       "id": "RUL-1",
@@ -315,7 +315,7 @@
     },
     {
       "id": "CI-4",
-      "item": "Auditoria de Code Connect: agora todos os 19 componentes stable têm .connect.tsx local íntegro (incluindo cell-slot, celulas e input-calendar), com 88 nós validados em `npx figma connect publish --dry-run` (0 erros), mas apenas Button está de fato publicado no Figma.",
+      "item": "Auditoria de Code Connect: agora todos os 19 componentes stable têm .connect.tsx local íntegro (incluindo cell-slot, celulas, input-calendar, matriz 5×5 do Button e variante confirm-destructive do Dialog), com 98 nós validados em `npx figma connect publish --dry-run` (0 erros), mas apenas Button está de fato publicado no Figma.",
       "acao": "rodar `npm run figma:publish` com um FIGMA_ACCESS_TOKEN válido para publicar os 18 componentes pendentes no Figma",
       "severidade": "alta",
       "status": "parcialmente-resolvida"

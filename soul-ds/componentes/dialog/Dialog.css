@@ -83,3 +83,26 @@
   gap: var(--spacing-8);
   padding: var(--spacing-16);
 }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   CONFIRM-DESTRUCTIVE VARIANT
+   ───────────────────────────────────────────────────────────────────────── */
+
+.dialog--confirm-destructive {
+  box-shadow: 0 0 2.5px color-mix(in srgb, var(--color-destructive) 40%, transparent);
+}
+
+.dialog--confirm-destructive .dialog__titulo {
+  background-color: var(--color-destructive);
+}
+
+.dialog--confirm-destructive .dialog__titulo-texto,
+.dialog--confirm-destructive .dialog__fechar {
+  color: var(--color-destructive-foreground);
+}
+
+.dialog--confirm-destructive .dialog__rodape .btn--primary:not(:disabled) {
+  background-color: var(--color-destructive);
+  border-color: var(--color-destructive);
+  color: var(--color-destructive-foreground);
+}

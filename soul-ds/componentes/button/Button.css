@@ -1,7 +1,7 @@
 /*
  * Soul DS — Button Component
  * Variantes: primary, outline, link, toggle, icon
- * Estados: default, hover, active, disabled
+ * Estados: default, hover, active, focus, disabled
  * Tokens: dist/soul-ds.css (gerado via `npm run build`) — nenhuma cor/espaçamento hardcoded aqui.
  * Hover/active não têm token semântico dedicado no DS — usam filter() sobre a cor base,
  * em vez de inventar um novo --color-primary-hover inexistente no Figma/tokens.json.
@@ -35,7 +35,8 @@
   position: relative;
 }
 
-.btn:focus-visible {
+.btn:focus-visible,
+.btn--focus {
   outline: 2px solid var(--color-ring);
   outline-offset: 2px;
 }
@@ -231,7 +232,8 @@
     border-width: 3px;
   }
 
-  .btn:focus-visible {
+  .btn:focus-visible,
+  .btn--focus {
     outline-width: 3px;
   }
 }

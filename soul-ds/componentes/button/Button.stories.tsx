@@ -22,7 +22,7 @@ const meta = {
     },
     state: {
       control: 'select',
-      options: ['default', 'hover', 'active', 'disabled'],
+      options: ['default', 'hover', 'active', 'focus', 'disabled'],
       description: 'Estado visual do botão',
     },
     label: {
@@ -72,6 +72,14 @@ export const PrimaryActive: Story = {
   },
 }
 
+export const PrimaryFocus: Story = {
+  args: {
+    variant: 'primary',
+    label: 'Clique em mim',
+    state: 'focus',
+  },
+}
+
 export const PrimaryDisabled: Story = {
   args: {
     variant: 'primary',
@@ -107,6 +115,14 @@ export const OutlineActive: Story = {
   },
 }
 
+export const OutlineFocus: Story = {
+  args: {
+    variant: 'outline',
+    label: 'Cancelar',
+    state: 'focus',
+  },
+}
+
 export const OutlineDisabled: Story = {
   args: {
     variant: 'outline',
@@ -139,6 +155,14 @@ export const LinkActive: Story = {
     variant: 'link',
     label: 'Saiba mais',
     state: 'active',
+  },
+}
+
+export const LinkFocus: Story = {
+  args: {
+    variant: 'link',
+    label: 'Saiba mais',
+    state: 'focus',
   },
 }
 
@@ -178,6 +202,14 @@ export const ToggleHover: Story = {
   },
 }
 
+export const ToggleFocus: Story = {
+  args: {
+    variant: 'toggle',
+    label: 'Opção 1',
+    state: 'focus',
+  },
+}
+
 export const ToggleDisabled: Story = {
   args: {
     variant: 'toggle',
@@ -212,6 +244,15 @@ export const IconActive: Story = {
     variant: 'icon',
     label: '⚙️',
     state: 'active',
+    'aria-label': 'Configurações',
+  },
+}
+
+export const IconFocus: Story = {
+  args: {
+    variant: 'icon',
+    label: '⚙️',
+    state: 'focus',
     'aria-label': 'Configurações',
   },
 }

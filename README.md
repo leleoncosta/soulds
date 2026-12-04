@@ -13,7 +13,7 @@ SoulDS/
     ├── scripts/               validação, build e sincronização com Figma
     ├── references/            documentação de apoio (a11y, padrões, ADRs)
     ├── .storybook/             configuração do Storybook
-    └── SKILL.md                guia de uso para agentes de IA
+    └── project-root/SKILL.md   guia de uso para agentes de IA
 ```
 
 ## Pré-requisitos
@@ -84,6 +84,6 @@ npm run figma:publish
 ## Mais documentação
 
 - [`soul-ds/README.md`](soul-ds/README.md) — arquitetura de dados do design system
-- [`soul-ds/SKILL.md`](soul-ds/SKILL.md) — guia de uso (humanos e agentes de IA)
+- [`soul-ds/project-root/SKILL.md`](soul-ds/project-root/SKILL.md) — guia de uso (humanos e agentes de IA)
 - [`soul-ds/references/a11y.md`](soul-ds/references/a11y.md) — decisões de acessibilidade
 - [`soul-ds/ds.manifest.json`](soul-ds/ds.manifest.json) — estado atual e pendências

@@ -12,7 +12,7 @@ da página errada — que desincronizou a documentação 1.0.x.
 
     ds.manifest.json          estado, hashes, pendências. Leia antes de assumir algo.
     data/
-      icons.json              GERADO — 739 ícones + índice invertido
+      icons.json              GERADO — 738 ícones + índice invertido
       icon-stems.json         CURADO — 423 radicais de sinônimo. Única fonte editável.
       .raw-*.txt              extração bruta do Figma (intermediário)
     dist/icons/               SVGs normalizados (currentColor, sem width/height)
@@ -152,9 +152,9 @@ etapas.
     .github/workflows/sync.yml     CI com rede — manual/semanal, requer secret FIGMA_TOKEN
     package.json                   npm run ci amarra tudo — testado localmente, exit 0
 
-**Cobertura de ícones subiu de 8/739 (1%) para 53/739 (7%)** — exportação
-real via Figma MCP nesta própria sessão, não apenas o script escrito e
-nunca executado. Escolhidos para cobrir as consultas testadas na Fase 1
+**Cobertura de ícones: 738/738 (100%)** após consolidação pós-ICO-1/ICO-5
+(havia subido de 8/739 para 53/739 na Fase 6 via Figma MCP até atingir 100% com
+`sync-icons.mjs`). Escolhidos para cobrir as consultas testadas na Fase 1
 (`"cama do paciente"`, `"dose excessiva"`, `"agendar horario"` etc. agora
 resolvem para arquivo real em disco, confirmado por teste).
 
@@ -178,7 +178,7 @@ como `CI-2`, severidade alta, no manifesto.
 |---|---|---|
 | 0 | Auditoria completa do DS | ✓ |
 | 1 | Ícones — índice + busca (evoluída para BM25 + cobertura) | ✓ validado contra Figma (`test-find-icon.mjs`) |
-| 2 | Componentes — contrato + 19/19 implementados em React (`stable`) | ✓ validado contra Figma + Code Connect (88 nós) |
+| 2 | Componentes — contrato + 19/19 implementados em React (`stable`) | ✓ validado contra Figma + Code Connect (98 nós) |
 | 3 | Regras executáveis (`validate.mjs` com contraste WCAG dinâmico) | ✓ `RUL-1` resolvido |
 | 4 | Tokens DTCG + ADR-001 + ADR-002 (Opção A aplicada) | ✓ ADR-002 aplicada em `themes.json`, `dist/soul-ds.css` e Figma; janela `ADR-001`/`TOK-1` pendente |
 | 5 | `SKILL.md` enxuto + `references/a11y.md` e `patterns.md` | ✓ pronto, pendente de cópia manual (`SKL-1`) |

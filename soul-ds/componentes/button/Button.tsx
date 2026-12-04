@@ -2,7 +2,7 @@ import React, { ReactNode } from 'react'
 import './Button.css'
 
 export type ButtonVariant = 'primary' | 'outline' | 'link' | 'toggle' | 'icon'
-export type ButtonState = 'default' | 'hover' | 'active' | 'disabled'
+export type ButtonState = 'default' | 'hover' | 'active' | 'focus' | 'disabled'
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Estilo visual do botão */

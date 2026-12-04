@@ -16,6 +16,13 @@ const meta = {
     },
   },
   tags: ['autodocs'],
+  argTypes: {
+    variant: {
+      control: 'select',
+      options: ['default', 'confirm-destructive'],
+      description: 'Variante visual do dialog',
+    },
+  },
 } satisfies Meta<typeof Dialog>
 
 export default meta
@@ -57,9 +64,9 @@ export const Basico: Story = {
    CONFIRMAÇÃO DESTRUTIVA
    ─────────────────────────────────────────────────────────────────────────── */
 
-export const ConfirmacaoDestrutiva: Story = {
-  name: 'Confirmação destrutiva (botão nomeado pela ação)',
-  args: { open: false, onClose: () => {}, titulo: 'Excluir paciente' },
+export const ConfirmDestructive: Story = {
+  name: 'Confirmação destrutiva (variant=confirm-destructive)',
+  args: { open: false, onClose: () => {}, variant: 'confirm-destructive', titulo: 'Excluir paciente' },
   render: () => {
     function Exemplo() {
       const [open, setOpen] = useState(false)
@@ -69,6 +76,7 @@ export const ConfirmacaoDestrutiva: Story = {
           <Dialog
             open={open}
             onClose={() => setOpen(false)}
+            variant="confirm-destructive"
             titulo="Excluir paciente"
             footer={
               <>

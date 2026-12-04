@@ -79,9 +79,12 @@ token, uma lista de ícone ou uma prop de componente escrita nesta prosa,
 - **5 componentes reais sem respaldo no Figma** (`alert`, `card`, `table`,
   `sidebar`, `badge` — status `codeOnly`). Existem em produção, funcionam,
   mas nenhum designer os revisou ainda.
-- **Contraste de `muted-foreground`, `border` e `ring` (temas Green)**
-  continua abaixo do alvo WCAG — achado de paleta, não de token. Ver
-  `references/a11y.md` para o detalhamento completo.
+- **Contraste nos temas Green e Dark (ADR-002 Opção A):** já resolvido
+  em `data/themes.json`, `dist/soul-ds.css` e coleção `soulds` no Figma
+  (todos os pares validados em WCAG 2.1 AA/AAA via `npm run verify`),
+  aguardando apenas propagação para `project-root/tokens.css` junto com a
+  janela de migração `ADR-001`/`TOK-1`. Ver `references/a11y.md` e
+  `references/adr-002-color-contrast.md`.
 
 ---
 

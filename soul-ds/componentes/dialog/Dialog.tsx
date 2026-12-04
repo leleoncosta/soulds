@@ -1,11 +1,15 @@
 import React, { useEffect, useId, useRef } from 'react'
 import './Dialog.css'
 
+export type DialogVariant = 'default' | 'confirm-destructive'
+
 export interface DialogProps {
   /** Controla se o dialog está aberto */
   open: boolean
   /** Disparado ao fechar — pelo X, clique fora da caixa, ou Escape */
   onClose: () => void
+  /** Variante visual do dialog */
+  variant?: DialogVariant
   /** Título exibido no cabeçalho */
   titulo: string
   /** Conteúdo do corpo do dialog */
@@ -29,6 +33,7 @@ export interface DialogProps {
  * <Dialog
  *   open={open}
  *   onClose={() => setOpen(false)}
+ *   variant="confirm-destructive"
  *   titulo="Excluir paciente"
  *   footer={
  *     <>
@@ -40,7 +45,16 @@ export interface DialogProps {
  *   Tem certeza que deseja excluir este paciente? Essa ação não pode ser desfeita.
  * </Dialog>
  */
-export const Dialog = ({ open, onClose, titulo, children, btn = true, footer, className = '' }: DialogProps) => {
+export const Dialog = ({
+  open,
+  onClose,
+  variant = 'default',
+  titulo,
+  children,
+  btn = true,
+  footer,
+  className = '',
+}: DialogProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
 
@@ -55,10 +69,12 @@ export const Dialog = ({ open, onClose, titulo, children, btn = true, footer, cl
     }
   }, [open])
 
+  const variantClass = variant !== 'default' ? `dialog--${variant}` : ''
+
   return (
     <dialog
       ref={dialogRef}
-      className={['dialog', className].filter(Boolean).join(' ')}
+      className={['dialog', variantClass, className].filter(Boolean).join(' ')}
       aria-labelledby={titleId}
       onClose={onClose}
       onCancel={onClose}
