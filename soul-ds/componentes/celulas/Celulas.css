@@ -1,0 +1,138 @@
+/*
+ * Soul DS — Celulas Component
+ * Variantes: header, default, check, slot, icons
+ * Tokens: dist/soul-ds.css (gerado via `npm run build`) — nenhuma cor/espaçamento hardcoded aqui.
+ * 32px é a altura/largura estrutural da célula no Figma (sem token de tamanho dedicado no DS).
+ */
+
+.celula {
+  height: 32px;
+  box-sizing: border-box;
+  padding: var(--spacing-8);
+  background-color: var(--color-background);
+  border-bottom: var(--border-width-1) solid var(--color-border);
+
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  color: var(--color-foreground);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.celula__conteudo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.celula__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.celula__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--color-primary);
+}
+
+.celula__icon svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+/* Helper acessível para botões de ação inseridos em variant="icons" */
+.celula__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  padding: var(--spacing-0);
+  background: none;
+  border: none;
+  border-radius: var(--radius-2);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.celula__icon-btn svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.celula__icon-btn:hover:not(:disabled) {
+  filter: brightness(0.8);
+}
+
+.celula__icon-btn:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.celula__icon-btn:disabled {
+  color: var(--color-muted-foreground);
+  cursor: not-allowed;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   VARIANT: header
+   ───────────────────────────────────────────────────────────────────────── */
+
+.celula--header {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-foreground);
+  border-bottom: var(--border-width-1) solid var(--color-muted-foreground);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   VARIANT: check (32×32, centralizado, Check size="sm")
+   ───────────────────────────────────────────────────────────────────────── */
+
+.celula--check {
+  width: 32px;
+  text-align: center;
+}
+
+.celula--check .celula__conteudo {
+  justify-content: center;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   VARIANT: icons (32×32, centralizado, ícones 16×16)
+   ───────────────────────────────────────────────────────────────────────── */
+
+.celula--icons {
+  min-width: 32px;
+  text-align: center;
+}
+
+.celula--icons .celula__conteudo {
+  justify-content: center;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   VARIANT: slot (Figma usa pad 7px 8px; aproximado via --spacing-6 / --spacing-8
+   mantendo height: 32px exata com box-sizing: border-box)
+   ───────────────────────────────────────────────────────────────────────── */
+
+.celula--slot {
+  padding: var(--spacing-6) var(--spacing-8);
+}
+
+.celula--slot .celula__conteudo {
+  width: 100%;
+}

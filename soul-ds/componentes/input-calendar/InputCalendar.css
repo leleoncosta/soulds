@@ -1,0 +1,97 @@
+/*
+ * Soul DS — InputCalendar Component (molecule)
+ * Estados: inativo (fechado), ativo (calendário aberto logo abaixo, gap 0)
+ * Compõe Input + Calendario existentes na Soul DS.
+ * Tokens: dist/soul-ds.css (gerado via `npm run build`) — nenhuma cor/espaçamento hardcoded aqui.
+ * 275px é a largura estrutural do componente no Figma (sem token de tamanho dedicado no DS).
+ */
+
+.input-calendar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-0);
+  width: 275px;
+  max-width: 100%;
+}
+
+.input-calendar__control {
+  position: relative;
+  width: 100%;
+}
+
+/* Alinhamento determinístico para o botão de calendário dentro do Input */
+.input-calendar .input-field__label:not(.input-field__label--oculto) {
+  line-height: var(--spacing-16);
+  min-height: var(--spacing-16);
+}
+
+.input-calendar .input-field__wrapper {
+  box-sizing: border-box;
+  height: var(--spacing-36);
+  padding: var(--spacing-6) var(--spacing-28) var(--spacing-6) var(--spacing-4);
+}
+
+.input-calendar--ativo .input-field__wrapper {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 2.5px color-mix(in srgb, var(--color-primary) 40%, transparent);
+}
+
+.input-calendar__trigger {
+  position: absolute;
+  top: calc(var(--spacing-16) + var(--spacing-2));
+  right: var(--spacing-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing-24);
+  height: var(--spacing-36);
+  padding: var(--spacing-0);
+  background: none;
+  border: none;
+  border-radius: var(--radius-2);
+  color: var(--color-foreground);
+  cursor: pointer;
+}
+
+.input-calendar--sem-label .input-calendar__trigger {
+  top: var(--spacing-0);
+}
+
+.input-calendar__trigger svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.input-calendar__trigger:hover:not(:disabled) {
+  color: var(--color-primary);
+}
+
+.input-calendar__trigger:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: -2px;
+}
+
+.input-calendar--error .input-calendar__trigger {
+  color: var(--color-error);
+}
+
+.input-calendar__trigger:disabled {
+  color: var(--color-muted-foreground);
+  cursor: not-allowed;
+}
+
+.input-calendar__popover {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  width: 100%;
+  margin-top: var(--spacing-0);
+}
+
+.input-calendar__popover .calendario {
+  width: 100%;
+  box-sizing: border-box;
+}
